@@ -7,6 +7,11 @@ export function validateRates(payload, baseCurrency) {
     typeof baseCurrency !== "string" ||
     !/^[A-Z]{3}$/.test(baseCurrency) ||
     !payload ||
+    typeof payload !== "object" ||
+    Array.isArray(payload) ||
+    !Object.hasOwn(payload, "result") ||
+    !Object.hasOwn(payload, "base_code") ||
+    !Object.hasOwn(payload, "rates") ||
     payload.result !== "success" ||
     payload.base_code !== baseCurrency ||
     !payload.rates ||
